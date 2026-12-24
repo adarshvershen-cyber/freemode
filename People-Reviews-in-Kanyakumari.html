@@ -486,7 +486,7 @@ footer a{color:#ffc08f}
 </footer>
 
 <script>
-const API = "https://3-star.in/reviews.php";
+const API = "https://script.google.com/macros/s/AKfycby1CUQiQ6ZfntH912O1hLjYruL6OTQFEBOmYEJazlvL3uDGQaSZsfiJ16e9nC-wPdTRYQ/exec";
 let allReviews = [];
 let loadError = false;
 
@@ -576,11 +576,11 @@ document.getElementById("reviewForm").addEventListener("submit", async function(
   try {
     const res = await fetch(API, {
       method: "POST",
-      headers: {"Content-Type": "application/json"},
+      headers: {"Content-Type": "text/plain;charset=utf-8"},
       body: JSON.stringify(review)
     });
     const data = await res.json();
-    if (!res.ok) throw new Error(data.error);
+    if (!res.ok || data.error) throw new Error(data.error);
 
     allReviews = data;
     loadError = false;
